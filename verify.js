@@ -1,6 +1,22 @@
 "use strict";
 
 function runPortfolioTests() {
+  // 실제 화면 목록(INITIAL_PROJECTS)과 분리된 검증 전용 샘플 데이터
+  const TEST_PROJECTS = [
+    new Project({
+      title: "Study Planner",
+      description: "JavaScript 기반 할 일 관리 웹앱",
+      year: 2026,
+      tags: ["JavaScript", "Web", "Frontend"],
+    }),
+    new Project({
+      title: "Algorithm Visualizer",
+      description: "자료구조 및 정렬 알고리즘 시각화 도구",
+      year: 2026,
+      tags: ["Algorithm", "JavaScript"],
+    }),
+  ];
+
   const results = [];
 
   function record(category, caseName, passed, detail) {
@@ -14,15 +30,15 @@ function runPortfolioTests() {
 
   // 1. 정상 동작: 태그 필터링 및 키워드 검색
   {
-    const catalog = new ProjectCatalog(INITIAL_PROJECTS);
+    const catalog = new ProjectCatalog(TEST_PROJECTS);
     const jsOnly = catalog.query({ tag: "JavaScript" });
-    const teamOnly = catalog.query({ keyword: "팀 프로젝트" });
+    const algoOnly = catalog.query({ keyword: "시각화" });
 
     record(
       "정상 동작",
       "태그 필터 및 키워드 검색",
-      jsOnly.length === 2 && teamOnly.length === 1 && teamOnly[0].title === "H-MBTI",
-      `JavaScript 태그 ${jsOnly.length}건, '팀 프로젝트' 검색 결과: ${teamOnly[0]?.title}`
+      jsOnly.length === 2 && algoOnly.length === 1 && algoOnly[0].title === "Algorithm Visualizer",
+      `JavaScript 태그 ${jsOnly.length}건, '시각화' 검색 결과: ${algoOnly[0]?.title}`
     );
   }
 
@@ -86,7 +102,7 @@ function runPortfolioTests() {
 
   // 5. 경계·예외 상황: 중복 프로젝트 제목 등록 거부 및 기존 목록 유지
   {
-    const catalog = new ProjectCatalog(INITIAL_PROJECTS);
+    const catalog = new ProjectCatalog(TEST_PROJECTS);
     let dupErr = "";
     try {
       catalog.add(
@@ -111,7 +127,7 @@ function runPortfolioTests() {
   // 6. 상태 유지: 잘못된 정렬 기준 요청 시 기존 유효 상태 유지 & 필터 해제 시 복원
   {
     const state = new FilterState();
-    state.setTag("OpenSource");
+    state.setTag("Algorithm");
     state.setSortOrder("oldest");
 
     let sortErr = "";
@@ -133,9 +149,9 @@ function runPortfolioTests() {
     );
   }
 
-  // 7. 상태 유지: 외부 배열 조작으로부터 내부 컬렉션 캡슐화 보호
+  // 7. 상태 유지: 외부 배열 조작(pop)으로부터 내부 컬렉션 캡슐화 보호
   {
-    const catalog = new ProjectCatalog(INITIAL_PROJECTS);
+    const catalog = new ProjectCatalog(TEST_PROJECTS);
     const leakedList = catalog.getAll();
     leakedList.pop();
 
@@ -153,7 +169,7 @@ function runPortfolioTests() {
 
   // 8. 확장·변경: 새 프로젝트 추가 시 태그 목록 및 검색 자동 연동
   {
-    const catalog = new ProjectCatalog(INITIAL_PROJECTS);
+    const catalog = new ProjectCatalog(TEST_PROJECTS);
     catalog.add(
       new Project({
         title: "유정 텍스트 마이닝 분석기",
