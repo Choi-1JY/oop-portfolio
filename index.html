@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>최준영의 포트폴리오</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <script src="verify.js" defer></script>
+</head>
+<body>
+  <header class="profile-header">
+    <h1>안녕하세요, 최준영입니다.</h1>
+    <p>한국외국어대학교 컴퓨터공학부 재학 중입니다.</p>
+  </header>
+
+  <main>
+    <!-- 프로젝트 탐색 및 목록 카드 -->
+    <section class="card" aria-labelledby="projects-heading">
+      <div class="section-header">
+        <h2 id="projects-heading">Projects</h2>
+        <span id="project-count" class="count-badge" aria-live="polite"></span>
+      </div>
+
+      <!-- 필터 · 검색 · 정렬 컨트롤 -->
+      <div class="controls">
+        <div id="tag-filters" class="tag-group" role="group" aria-label="기술 태그 필터"></div>
+
+        <div class="search-sort-row">
+          <input
+            type="text"
+            id="search-input"
+            placeholder="프로젝트 제목, 설명, 태그로 검색..."
+            aria-label="프로젝트 검색"
+          >
+          <select id="sort-select" aria-label="정렬 기준 선택">
+            <option value="newest">최신 연도순</option>
+            <option value="oldest">오래된 연도순</option>
+            <option value="title">제목 가나다순</option>
+          </select>
+          <button type="button" id="reset-btn" class="btn-secondary">초기화</button>
+        </div>
+      </div>
+
+      <!-- ProjectCatalog & PortfolioView가 동적으로 렌더링하는 목록 -->
+      <ul id="project-list" class="project-list"></ul>
+    </section>
+
+    <!-- 새 프로젝트 등록 카드 (데이터 유효성 규칙 및 확장성 확인) -->
+    <section class="card" aria-labelledby="add-heading">
+      <h2 id="add-heading">새 프로젝트 등록</h2>
+      <p class="section-desc">
+        제목·설명 필수 입력, 연도 범위(2000~2030), 중복 제목 방지 규칙이 도메인 객체에서 검증됩니다.
+      </p>
+
+      <form id="add-project-form" class="add-form" novalidate>
+        <div class="form-row">
+          <input type="text" id="input-title" placeholder="프로젝트 제목 (필수)">
+          <input type="number" id="input-year" value="2026" placeholder="연도 (2000~2030)">
+        </div>
+        <input type="text" id="input-desc" placeholder="프로젝트 한 줄 설명 (필수)">
+        <div class="form-row">
+          <input type="text" id="input-tags" placeholder="태그 (쉼표로 구분, 예: JavaScript, Web)">
+          <input type="url" id="input-url" placeholder="GitHub URL (선택, https://...)">
+        </div>
+        <button type="submit" class="btn-primary">프로젝트 추가</button>
+      </form>
+
+      <p id="form-feedback" class="feedback" role="alert" aria-live="assertive"></p>
+    </section>
+  </main>
+</body>
+</html>
