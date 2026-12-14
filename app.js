@@ -432,13 +432,6 @@ const INITIAL_PROJECTS = [
     tags: ["JavaScript", "Web", "Frontend"],
     githubUrl: "https://github.com/Choi-1JY",
   }),
-  new Project({
-    title: "H-MBTI",
-    description: "오픈소스 소프트웨어 팀 프로젝트",
-    year: 2026,
-    tags: ["OpenSource", "Team", "JavaScript"],
-    githubUrl: "https://github.com/Choi-1JY",
-  }),
 ];
 
 // 전역에서 콘솔 테스트 및 디버깅 시 접근 가능하도록 인스턴스 연결
